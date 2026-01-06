@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>Helal Web Development center/2026</h2>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Product</th>
+    <th>Price (৳)</th>
+    <th>Quantity</th>
+  </tr>
+
+  <tr>
+    <td>T-Shirt</td>
+    <td><input type="number" id="price1" value="500"></td>
+    <td><input type="number" id="qty1" value="1"></td>
+  </tr>
+
+  <tr>
+    <td>Jeans</td>
+    <td><input type="number" id="price2" value="1200"></td>
+    <td><input type="number" id="qty2" value="1"></td>
+  </tr>
+
+</table>
+
+<br>
+<button onclick="calculateCart()">Calculate Total</button>
+
+<h3 id="subtotal"></h3>
+<h3 id="vat"></h3>
+<h2 id="grandTotal"></h2>
+<script>
+  function addTotal(p1, q1, p2, q2) {
+  return (p1 * q1) + (p2 * q2);
+}
+
+function calculateCart() {
+  let price1 = Number(document.getElementById("price1").value);
+  let qty1 = Number(document.getElementById("qty1").value);
+
+  let price2 = Number(document.getElementById("price2").value);
+  let qty2 = Number(document.getElementById("qty2").value);
+
+  let subtotal = addTotal(price1, qty1, price2, qty2);
+  let vat = subtotal * 0.05; // 5% VAT
+  let grandTotal = subtotal + vat;
+
+  document.getElementById("subtotal").innerText =
+    "Subtotal: ৳ " + subtotal;
+
+  document.getElementById("vat").innerText =
+    "VAT (15%): ৳ " + vat;
+
+  document.getElementById("grandTotal").innerText =
+    "Grand Total: ৳ " + grandTotal;
+}
+
+</script>
+</body>
+</html>
